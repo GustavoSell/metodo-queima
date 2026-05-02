@@ -1,0 +1,13 @@
+{
+  "name": "queima-total",
+  "version": "1.0.0",
+  "description": "Landing page persuasiva para venda do ebook M\u00e9todo Queima Total.",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve .",
+    "build": "echo 'No build step needed'"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

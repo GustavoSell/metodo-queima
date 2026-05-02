@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Método Queima Total</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: 32 100% 97%;
+      --foreground: 222 42% 12%;
+      --primary: 14 92% 54%;
+      --secondary: 43 96% 56%;
+      --muted: 32 24% 90%;
+      --destructive: 0 84% 58%;
+      --border: 30 28% 84%;
+      --card: 0 0% 100%;
+      --shadow-sm: 0 8px 22px rgba(45, 24, 12, .08);
+      --shadow-md: 0 18px 45px rgba(45, 24, 12, .14);
+      --shadow-lg: 0 30px 80px rgba(244, 82, 29, .24);
+      --transition-fast: 180ms cubic-bezier(.2,.8,.2,1);
+      --transition-smooth: 420ms cubic-bezier(.16,1,.3,1);
+      --radius-sm: 12px;
+      --radius-md: 22px;
+      --radius-lg: 34px;
+    }
+    .dark {
+      --background: 222 42% 8%;
+      --foreground: 32 100% 96%;
+      --primary: 14 92% 60%;
+      --secondary: 43 96% 58%;
+      --muted: 222 24% 16%;
+      --destructive: 0 84% 62%;
+      --border: 222 20% 22%;
+      --card: 222 34% 12%;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 18% 12%, hsla(var(--secondary), .42), transparent 28%),
+        radial-gradient(circle at 82% 14%, hsla(var(--primary), .28), transparent 30%),
+        linear-gradient(180deg, hsl(var(--background)) 0%, hsl(33 100% 94%) 100%);
+    }
+    .glass {
+      background: hsla(var(--card), .76);
+      backdrop-filter: blur(18px);
+      border: 1px solid hsla(var(--border), .85);
+      box-shadow: var(--shadow-md);
+    }
+    .cta {
+      background: linear-gradient(135deg, hsl(var(--primary)), hsl(27 96% 50%));
+      color: white;
+      box-shadow: 0 18px 36px hsla(var(--primary), .34);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+    .cta:hover { transform: translateY(-3px) scale(1.015); box-shadow: 0 26px 54px hsla(var(--primary), .42); filter: saturate(1.08); }
+    .cta:active { transform: translateY(0) scale(.99); }
+    .pill { background: hsla(var(--primary), .12); color: hsl(var(--primary)); }
+    .card-hover { transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth); }
+    .card-hover:hover { transform: translateY(-7px); box-shadow: var(--shadow-lg); border-color: hsla(var(--primary), .36); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease, transform 700ms ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .float { animation: float 5.4s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-14px) rotate(1deg); } }
+    .pulse-ring { animation: ring 1.8s ease-in-out infinite; }
+    @keyframes ring { 0% { box-shadow: 0 0 0 0 hsla(var(--primary), .35); } 70% { box-shadow: 0 0 0 18px hsla(var(--primary), 0); } 100% { box-shadow: 0 0 0 0 hsla(var(--primary), 0); } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero-bg relative min-h-screen px-5 py-6 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-7xl">
+        <nav class="flex items-center justify-between py-3">
+          <a href="#top" class="flex items-center gap-3 font-black tracking-tight">
+            <span class="grid h-11 w-11 place-items-center rounded-2xl bg-[hsl(var(--primary))] text-white shadow-[var(--shadow-sm)]">🔥</span>
+            <span class="text-lg sm:text-xl">Método Queima Total</span>
+          </a>
+          <a href="#oferta" class="hidden rounded-full px-5 py-3 text-sm font-bold transition hover:bg-[hsla(var(--primary),.1)] sm:block">Oferta R$47</a>
+        </nav>
+
+        <div id="top" class="grid items-center gap-10 pb-16 pt-10 lg:grid-cols-[1.05fr_.95fr] lg:pb-24 lg:pt-16">
+          <div class="reveal">
+            <div class="pill mb-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold">
+              <span class="h-2 w-2 rounded-full bg-[hsl(var(--primary))]"></span> Plano prático de 21 dias
+            </div>
+            <h1 class="max-w-4xl text-4xl font-black leading-[1.02] tracking-[-.04em] sm:text-6xl lg:text-7xl">
+              Emagreça de Verdade em 21 Dias — Sem Dietas Malucas e Sem Sofrimento
+            </h1>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-[hsla(var(--foreground),.78)] sm:text-xl">
+              Se você vive na correria, já tentou várias dietas e cansou do efeito sanfona, o Método Queima Total mostra um caminho simples para perder peso com comida de verdade, treinos em casa e hábitos que cabem na sua rotina.
+            </p>
+            <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <a href="https://pay.kiwify.com.br/22qbpGf" class="cta pulse-ring rounded-full px-8 py-5 text-center text-lg font-black">Quero Começar Agora</a>
+              <div class="text-sm font-semibold text-[hsla(var(--foreground),.66)]">Acesso digital imediato • Garantia de 7 dias</div>
+            </div>
+            <div class="mt-8 grid grid-cols-3 gap-3 max-w-xl">
+              <div class="glass rounded-[var(--radius-md)] p-4 text-center"><strong class="block text-2xl">21</strong><span class="text-xs font-bold text-[hsla(var(--foreground),.62)]">dias guiados</span></div>
+              <div class="glass rounded-[var(--radius-md)] p-4 text-center"><strong class="block text-2xl">R$47</strong><span class="text-xs font-bold text-[hsla(var(--foreground),.62)]">pagamento único</span></div>
+              <div class="glass rounded-[var(--radius-md)] p-4 text-center"><strong class="block text-2xl">0</strong><span class="text-xs font-bold text-[hsla(var(--foreground),.62)]">equipamentos</span></div>
+            </div>
+          </div>
+
+          <div class="reveal float relative mx-auto w-full max-w-md lg:max-w-lg">
+            <div class="absolute -inset-5 rounded-[3rem] bg-[hsla(var(--primary),.16)] blur-3xl"></div>
+            <div class="glass relative overflow-hidden rounded-[var(--radius-lg)] p-5">
+              <div class="rounded-[1.65rem] bg-gradient-to-br from-orange-500 via-red-500 to-yellow-400 p-1 shadow-[var(--shadow-lg)]">
+                <div class="rounded-[1.45rem] bg-[hsl(var(--foreground))] p-7 text-white">
+                  <div class="mb-10 flex items-center justify-between">
+                    <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-black">EBOOK DIGITAL</span>
+                    <span class="text-2xl">🔥</span>
+                  </div>
+                  <h2 class="text-4xl font-black leading-none tracking-[-.04em]">Método<br/>Queima<br/>Total</h2>
+                  <p class="mt-5 text-white/75">Cardápio, treino e mentalidade para transformar seus próximos 21 dias.</p>
+                  <div class="mt-8 rounded-2xl bg-white/12 p-4">
+                    <div class="flex justify-between text-sm"><span>Plano alimentar</span><b>21 dias</b></div>
+                    <div class="mt-3 h-2 rounded-full bg-white/15"><div class="h-2 w-[82%] rounded-full bg-[hsl(var(--secondary))]"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 py-16 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-6xl reveal">
+        <div class="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
+          <div>
+            <span class="pill rounded-full px-4 py-2 text-sm font-black">Você não falhou</span>
+            <h2 class="mt-5 text-3xl font-black tracking-[-.03em] sm:text-5xl">O problema não é falta de força de vontade. São métodos impossíveis de manter.</h2>
+          </div>
+          <div class="glass rounded-[var(--radius-lg)] p-6 sm:p-8">
+            <p class="text-lg leading-8 text-[hsla(var(--foreground),.76)]">Dietas restritivas fazem você passar fome, abandonar no meio e recuperar tudo depois. A falta de tempo transforma academia em culpa. E cada nova tentativa frustrada aumenta a sensação de que “nada funciona”.</p>
+            <p class="mt-4 text-lg leading-8 text-[hsla(var(--foreground),.76)]">O Método Queima Total foi criado para quebrar esse ciclo: simples o suficiente para começar hoje e estruturado o bastante para gerar consistência.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[hsl(var(--foreground))] px-5 py-16 text-white sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-6xl reveal text-center">
+        <span class="rounded-full bg-white/10 px-4 py-2 text-sm font-black text-[hsl(var(--secondary))]">Sistema completo</span>
+        <h2 class="mx-auto mt-5 max-w-3xl text-3xl font-black tracking-[-.03em] sm:text-5xl">Alimentação, treino em casa e mentalidade em um plano de 21 dias.</h2>
+        <p class="mx-auto mt-5 max-w-3xl text-lg leading-8 text-white/72">Nada de complicação, ingredientes impossíveis ou horas de exercício. Você segue um roteiro direto, adaptado para rotina corrida, com ações pequenas que se somam todos os dias.</p>
+        <a href="https://pay.kiwify.com.br/22qbpGf" class="cta mt-8 inline-block rounded-full px-8 py-5 text-center text-lg font-black">Comprar Agora</a>
+      </div>
+    </section>
+
+    <section class="px-5 py-16 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal text-center">
+          <h2 class="text-3xl font-black tracking-[-.03em] sm:text-5xl">Benefícios que você sente no espelho e na rotina</h2>
+        </div>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="card-hover glass rounded-[var(--radius-md)] p-5"><div class="text-3xl">⚖️</div><h3 class="mt-3 font-black">Emagrecimento sustentável</h3></div>
+          <div class="card-hover glass rounded-[var(--radius-md)] p-5"><div class="text-3xl">🏠</div><h3 class="mt-3 font-black">Sem academia</h3></div>
+          <div class="card-hover glass rounded-[var(--radius-md)] p-5"><div class="text-3xl">🍽️</div><h3 class="mt-3 font-black">Sem passar fome</h3></div>
+          <div class="card-hover glass rounded-[var(--radius-md)] p-5"><div class="text-3xl">✨</div><h3 class="mt-3 font-black">Resultados visíveis</h3></div>
+          <div class="card-hover glass rounded-[var(--radius-md)] p-5"><div class="text-3xl">✅</div><h3 class="mt-3 font-black">Fácil de seguir</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 pb-16 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-6xl reveal grid gap-8 lg:grid-cols-2">
+        <div class="rounded-[var(--radius-lg)] bg-[hsl(var(--primary))] p-8 text-white shadow-[var(--shadow-lg)]">
+          <h2 class="text-3xl font-black tracking-[-.03em]">O que você recebe</h2>
+          <ul class="mt-6 space-y-4 text-lg font-semibold">
+            <li>✓ Cardápio completo de 21 dias</li>
+            <li>✓ Treinos em casa sem equipamentos</li>
+            <li>✓ Plano mental para manter constância</li>
+            <li>✓ Lista de compras prática e econômica</li>
+            <li>✓ Estratégias anti-fome para evitar recaídas</li>
+          </ul>
+        </div>
+        <div class="glass rounded-[var(--radius-lg)] p-8">
+          <h2 class="text-3xl font-black tracking-[-.03em]">“Será que serve para mim?”</h2>
+          <div class="mt-6 space-y-4">
+            <details class="rounded-2xl border border-[hsl(var(--border))] p-4"><summary class="cursor-pointer font-black">Não tenho tempo</summary><p class="mt-3 text-[hsla(var(--foreground),.7)]">Os treinos são curtos e o cardápio prioriza refeições simples, para encaixar antes, depois ou entre compromissos.</p></details>
+            <details class="rounded-2xl border border-[hsl(var(--border))] p-4"><summary class="cursor-pointer font-black">Já tentei de tudo</summary><p class="mt-3 text-[hsla(var(--foreground),.7)]">Aqui o foco é consistência, não perfeição. Você segue um sistema progressivo para reduzir o efeito sanfona.</p></details>
+            <details class="rounded-2xl border border-[hsl(var(--border))] p-4"><summary class="cursor-pointer font-black">Não sei cozinhar</summary><p class="mt-3 text-[hsla(var(--foreground),.7)]">As sugestões são diretas, com alimentos comuns e combinações fáceis de preparar.</p></details>
+            <details class="rounded-2xl border border-[hsl(var(--border))] p-4"><summary class="cursor-pointer font-black">Isso funciona mesmo?</summary><p class="mt-3 text-[hsla(var(--foreground),.7)]">O método usa princípios simples: déficit calórico inteligente, movimento diário e controle de comportamento alimentar.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 py-16 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-5xl reveal rounded-[var(--radius-lg)] bg-gradient-to-br from-yellow-300 via-orange-400 to-red-500 p-1 shadow-[var(--shadow-lg)]">
+        <div class="rounded-[calc(var(--radius-lg)-4px)] bg-[hsl(var(--card))] p-7 text-center sm:p-10">
+          <h2 class="text-3xl font-black tracking-[-.03em] sm:text-5xl">Expectativa real para 21 dias</h2>
+          <p class="mx-auto mt-5 max-w-3xl text-lg leading-8 text-[hsla(var(--foreground),.74)]">Seguindo o plano com consistência, muitas pessoas podem observar perda de 2 a 5kg em 21 dias, além de mais disposição, menos inchaço e hábitos mais estáveis. Resultados variam conforme metabolismo, rotina e aderência.</p>
+          <a href="https://pay.kiwify.com.br/22qbpGf" class="cta mt-8 inline-block rounded-full px-8 py-5 text-center text-lg font-black">Aproveitar Oferta</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="oferta" class="px-5 py-16 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-4xl reveal text-center">
+        <span class="inline-flex items-center gap-2 rounded-full bg-green-100 px-4 py-2 text-sm font-black text-green-700">⏳ Oferta por tempo limitado</span>
+        <h2 class="mt-5 text-4xl font-black tracking-[-.04em] sm:text-6xl">Hoje com desconto especial</h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[hsla(var(--foreground),.74)]">Menos que uma mensalidade de academia, uma consulta particular ou uma semana de delivery. Pagamento único, acesso imediato e garantia incondicional de 7 dias.</p>
+        <div class="mx-auto mt-8 max-w-lg overflow-hidden rounded-[var(--radius-lg)] border-2 border-green-200 bg-white shadow-[0_28px_70px_rgba(22,163,74,.22)]">
+          <div class="bg-green-600 px-6 py-3 text-center text-sm font-black uppercase tracking-[.18em] text-white">Desconto válido hoje</div>
+          <div class="p-7 sm:p-9">
+            <div class="text-sm font-black uppercase tracking-[.2em] text-green-700">Método Queima Total</div>
+            <div class="mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
+              <div class="text-base font-extrabold text-red-400 sm:text-lg">De <span class="line-through decoration-2">R$97</span></div>
+              <div class="rounded-full bg-green-50 px-4 py-2 text-sm font-black text-green-700">por apenas</div>
+            </div>
+            <div class="mt-2 text-7xl font-black tracking-[-.06em] text-green-600 sm:text-8xl">R$47</div>
+            <div class="mt-3 text-base font-bold text-[hsla(var(--foreground),.68)]">ebook digital completo • pagamento único</div>
+            <p class="mx-auto mt-5 max-w-sm rounded-2xl bg-green-50 px-4 py-3 text-sm font-extrabold text-green-800">Você economiza R$50 e começa o plano de 21 dias imediatamente.</p>
+            <a href="https://pay.kiwify.com.br/22qbpGf" class="cta mt-7 block rounded-full px-8 py-5 text-lg font-black">👉 Quero Emagrecer Agora</a>
+            <p class="mt-4 text-sm font-semibold text-[hsla(var(--foreground),.62)]">Compra segura • Garantia de 7 dias • Acesso imediato</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[hsl(var(--border))] px-5 py-8 text-center text-sm text-[hsla(var(--foreground),.62)] sm:px-8">
+    <p>Este produto é educativo. Consulte um profissional de saúde antes de iniciar qualquer programa.</p>
+    <p class="mt-2 font-bold">© Método Queima Total — Ebook digital.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
